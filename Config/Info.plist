@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Pedido de permissão ao abrir o Terminal com o nome do arquivo -->
+	<key>NSAppleEventsUsageDescription</key>
+	<string>O Truefinder usa o Terminal (para abrir a pasta com o nome do arquivo já digitado) e o Finder (para esvaziar a Lixeira).</string>
+	<!-- Atualização automática (Sparkle) -->
+	<key>SUFeedURL</key>
+	<string>https://raw.githubusercontent.com/lrebitte/Truefinder-releases/main/updates/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>4zWXvsc+I5MbMkH8TjuP3Y1KCQ2DFe/xYTpZRhKH60Y=</string>
+	<!-- Procura versão nova ao abrir e a cada hora -->
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUScheduledCheckInterval</key>
+	<integer>3600</integer>
+	<!-- Permite "baixar e instalar automaticamente" -->
+	<key>SUAllowsAutomaticUpdates</key>
+	<true/>
+	<key>SUAutomaticallyUpdate</key>
+	<false/>
+	<key>SUShowReleaseNotes</key>
+	<true/>
+</dict>
+</plist>

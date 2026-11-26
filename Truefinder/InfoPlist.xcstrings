@@ -1,0 +1,90 @@
+{
+  "sourceLanguage": "pt-BR",
+  "strings": {
+    "NSAppleEventsUsageDescription": {
+      "comment": "Privacy - AppleEvents Sending Usage Description",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم Truefinder تطبيق Terminal (لفتح المجلد مع كتابة اسم الملف مسبقًا) وFinder (لإفراغ سلة المهملات)."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Truefinder verwendet Terminal (um den Ordner mit bereits eingetipptem Dateinamen zu öffnen) und den Finder (um den Papierkorb zu entleeren)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Truefinder uses Terminal (to open the folder with the file name already typed) and Finder (to empty the Trash)."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Truefinder usa Terminal (para abrir la carpeta con el nombre del archivo ya escrito) y el Finder (para vaciar la Papelera)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Truefinder utilise Terminal (pour ouvrir le dossier avec le nom du fichier déjà saisi) et le Finder (pour vider la Corbeille)."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Truefinder, Terminal (फ़ाइल का नाम पहले से भरकर फ़ोल्डर खोलने के लिए) और Finder (ट्रैश ख़ाली करने के लिए) का उपयोग करता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Truefinder usa Terminal (per aprire la cartella con il nome del file già digitato) e il Finder (per svuotare il Cestino)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Truefinder は、Terminal (ファイル名を入力済みの状態でフォルダを開くため) と Finder (ゴミ箱を空にするため) を使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Truefinder는 Terminal(파일 이름이 미리 입력된 상태로 폴더를 열기 위해)과 Finder(휴지통을 비우기 위해)를 사용합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Truefinder usa o Terminal (para abrir a pasta com o nome do arquivo já digitado) e o Finder (para esvaziar a Lixeira)."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Truefinder использует Terminal (чтобы открыть папку с уже введенным именем файла) и Finder (чтобы очистить Корзину)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Truefinder 使用 Terminal（打开文件夹并预先填入文件名）和 Finder（清倒废纸篓）。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Truefinder 使用 Terminal（打開資料夾並預先填入檔案名稱）和 Finder（清空垃圾桶）。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

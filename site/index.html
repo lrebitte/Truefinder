@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Truefinder — o explorador de arquivos do Windows, no seu Mac</title>
+  <meta name="description" content="Truefinder é um gerenciador de arquivos para macOS no estilo do Windows Explorer: abas, árvore de pastas, busca poderosa, Mesa de trabalho, Uso do disco e Monitor. Grátis para baixar.">
+  <meta name="theme-color" content="#3b5dc9">
+  <link rel="icon" type="image/png" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:title" content="Truefinder — o explorador de arquivos do Windows, no seu Mac">
+  <meta property="og:description" content="Abas, árvore de pastas desde a raiz, busca estilo Windows + Google, Mesa de trabalho, Uso do disco e Monitor.">
+  <meta property="og:image" content="https://truefinder.app/assets/icon-1024.png">
+  <meta property="og:url" content="https://truefinder.app/">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="#"><img src="assets/icon-256.png" alt="">Truefinder</a>
+    <nav class="nav-links">
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+    <a class="btn" href="https://raw.githubusercontent.com/lrebitte/Truefinder-releases/main/downloads/Truefinder.dmg" data-download>Baixar</a>
+  </div>
+</header>
+
+<main>
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="container">
+      <img class="hero-icon" src="assets/icon-256.png" alt="Ícone do Truefinder">
+      <span class="eyebrow">Para macOS 15 ou superior · Apple Silicon e Intel</span>
+      <h1>Um Windows Explorer <span class="grad">para o seu Mac</span></h1>
+      <div class="hero-cta">
+        <a class="btn" href="https://raw.githubusercontent.com/lrebitte/Truefinder-releases/main/downloads/Truefinder.dmg" data-download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+          Baixar para Mac
+        </a>
+      </div>
+
+      <!-- Demonstração animada do Truefinder em uso (dados fictícios) -->
+      <div class="hero-shot">
+        <div class="mock demo" id="demo" role="img" aria-label="Demonstração animada do Truefinder: busca, Uso do disco, Monitor e Mesa de trabalho">
+          <div class="m-tabs">
+            <div class="m-lights"><i></i><i></i><i></i></div>
+            <div class="m-tab on"><span class="fi" id="demo-tab-icon"></span><span id="demo-tab-title">Projetos</span><span class="x">✕</span></div>
+            <div class="m-tab"><span class="fi"></span>Downloads<span class="x">✕</span></div>
+            <div class="m-plus">+</div>
+          </div>
+          <div class="m-addr">
+            <div class="m-nav">←&nbsp;&nbsp;→&nbsp;&nbsp;↑&nbsp;&nbsp;⟳</div>
+            <div class="m-path" id="demo-path">▭ <span class="sep">›</span> Macintosh HD <span class="sep">›</span> Usuários <span class="sep">›</span> voce <span class="sep">›</span> Projetos</div>
+            <div class="m-search" id="demo-search"><span id="demo-search-text" data-placeholder="Pesquisar em Projetos">Pesquisar em Projetos</span><span class="caret"></span></div>
+          </div>
+          <div class="m-cmd">
+            <span>⊕ Novo ▾</span><span class="sep"></span>
+            <span>✂︎</span><span>⧉</span><span class="dim">📋</span><span>A͟I</span><span>🗑</span><span class="sep"></span>
+            <span class="hide-s">⇅ Classificar ▾</span><span class="hide-s">☰ Exibir ▾</span><span>···</span>
+            <span class="right">▯ Detalhes</span>
+          </div>
+          <div class="m-body">
+            <aside class="m-side">
+              <h6>Este Mac</h6>
+              <div class="it" data-go="desk"><span class="si"></span>Mesa de trabalho</div>
+              <div class="it"><span class="chev">▾</span><span class="hd"></span>Macintosh HD</div>
+              <div class="it l2"><span class="chev">›</span><span class="fi"></span>Aplicativos</div>
+              <div class="it l2"><span class="chev">▾</span><span class="fi"></span>Usuários</div>
+              <div class="it l3"><span class="chev">▾</span><span class="fi"></span>voce</div>
+              <div class="it l3 on" data-go="files" style="padding-left:50px"><span class="fi"></span>Projetos</div>
+              <div class="it"><span class="si" style="background:#8a93a6"></span>Lixeira</div>
+              <div class="it" data-go="disk"><span class="si" style="background:#2f8ffa"></span>Uso do disco</div>
+              <div class="it" data-go="monitor"><span class="si" style="background:#19b2bf"></span>Monitor</div>
+              <h6>Acesso rápido</h6>
+              <div class="it"><span class="fi"></span>Área de Trabalho</div>
+              <div class="it"><span class="fi"></span>Documentos</div>
+              <div class="it"><span class="fi"></span>Downloads</div>
+            </aside>
+            <div class="m-main demo-stage">
+
+              <!-- Pasta (Detalhes) -->
+              <div class="pane on" data-pane="files">
+                <table class="m-table">
+                  <thead><tr><th>Nome</th><th>Data de modificação</th><th>Tipo</th><th class="r">Tamanho</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="nm"><span class="fi"></span>Clientes</span></td><td class="dim">24/11/2026, 18:02</td><td class="dim">Pasta de arquivos</td><td></td></tr>
+                    <tr><td><span class="nm"><span class="fi"></span>Contratos 2026</span></td><td class="dim">20/11/2026, 09:41</td><td class="dim">Pasta de arquivos</td><td></td></tr>
+                    <tr><td><span class="nm"><span class="fi"></span>Design</span></td><td class="dim">18/11/2026, 14:15</td><td class="dim">Pasta de arquivos</td><td></td></tr>
+                    <tr><td><span class="nm"><span class="fi"></span>Site novo</span></td><td class="dim">12/11/2026, 11:30</td><td class="dim">Pasta de arquivos</td><td></td></tr>
+                    <tr id="demo-row-sel"><td><span class="nm"><span class="di pdf"></span>Proposta comercial.pdf</span></td><td class="dim">26/11/2026, 16:10</td><td class="dim">Documento PDF</td><td class="r">2,4 MB</td></tr>
+                    <tr><td><span class="nm"><span class="di"></span>Orçamento Q1.xlsx</span></td><td class="dim">25/11/2026, 10:05</td><td class="dim">Planilha do Excel</td><td class="r">184 KB</td></tr>
+                    <tr><td><span class="nm"><span class="di img"></span>Logo final.png</span></td><td class="dim">22/11/2026, 19:48</td><td class="dim">Imagem PNG</td><td class="r">1,1 MB</td></tr>
+                    <tr><td><span class="nm"><span class="di vid"></span>Apresentação.mp4</span></td><td class="dim">21/11/2026, 08:12</td><td class="dim">Filme MPEG-4</td><td class="r">312 MB</td></tr>
+                    <tr><td><span class="nm"><span class="di code"></span>deploy.sh</span></td><td class="dim">19/11/2026, 23:01</td><td class="dim">Shell Script</td><td class="r">2 KB</td></tr>
+                    <tr><td><span class="nm"><span class="di zip"></span>Backup fotos.zip</span></td><td class="dim">10/11/2026, 17:33</td><td class="dim">Arquivo ZIP</td><td class="r">4,7 GB</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Pesquisando -->
+              <div class="pane" data-pane="searching">
+                <div class="spinner"></div>
+                <div class="searching-text">Pesquisando em voce e todas as subpastas…</div>
+              </div>
+
+              <!-- Resultados da pesquisa -->
+              <div class="pane" data-pane="results">
+                <table class="m-table">
+                  <thead><tr><th>Nome</th><th>Pasta</th><th>Data de modificação</th><th class="r">Tamanho</th></tr></thead>
+                  <tbody class="stagger">
+                    <tr class="sel"><td><span class="nm"><span class="di pdf"></span><span><mark>Contrato</mark>.pdf</span><span class="res-badge">mais relevante</span></span></td><td class="dim">Projetos/Clientes</td><td class="dim">25/11/2026, 10:12</td><td class="r">812 KB</td></tr>
+                    <tr><td><span class="nm"><span class="di pdf"></span><mark>Contrato</mark> de prestação.pdf</span></td><td class="dim">Documentos</td><td class="dim">21/11/2026, 16:40</td><td class="r">1,3 MB</td></tr>
+                    <tr><td><span class="nm"><span class="di pdf"></span>Aditivo do <mark>contrato</mark> 2026.pdf</span></td><td class="dim">Projetos/Contratos 2026</td><td class="dim">14/11/2026, 09:05</td><td class="r">420 KB</td></tr>
+                    <tr><td><span class="nm"><span class="di pdf"></span>Proposta (cita <mark>contrato</mark>).pdf</span></td><td class="dim">Downloads</td><td class="dim">03/11/2026, 11:22</td><td class="r">2,4 MB</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Uso do disco -->
+              <div class="pane" data-pane="disk">
+                <div class="du" style="min-height:0">
+                  <div class="du-list">
+                    <div class="du-head"><span>↑ voce</span><span>212 GB — 860.412 arquivos</span></div>
+                    <div class="du-row"><span class="fi"></span><div class="nm"><b>Biblioteca</b><div class="bar"><i data-w="41%" style="background:var(--danger)"></i></div></div><span class="pct">41%</span><span class="sz">87 GB</span></div>
+                    <div class="du-row" id="demo-du-sel"><span class="fi"></span><div class="nm"><b>Downloads</b><div class="bar"><i data-w="27%" style="background:#f8941f"></i></div></div><span class="pct">27%</span><span class="sz">57 GB</span></div>
+                    <div class="du-row"><span class="fi"></span><div class="nm"><b>Filmes</b><div class="bar"><i data-w="12%"></i></div></div><span class="pct">12%</span><span class="sz">25 GB</span></div>
+                    <div class="du-row"><span class="fi"></span><div class="nm"><b>Projetos</b><div class="bar"><i data-w="8%"></i></div></div><span class="pct">8%</span><span class="sz">17 GB</span></div>
+                    <div class="du-row"><span class="fi"></span><div class="nm"><b>Fotos</b><div class="bar"><i data-w="6%"></i></div></div><span class="pct">6%</span><span class="sz">13 GB</span></div>
+                    <div class="du-row"><span class="fi"></span><div class="nm"><b>node_modules</b><div class="bar"><i data-w="3%"></i></div></div><span class="pct">3%</span><span class="sz">6 GB</span></div>
+                  </div>
+                  <div class="du-side">
+                    <b>Por tipo</b>
+                    <div class="donut"><span>212 GB<br><small style="font-weight:400;color:var(--faint)">no total</small></span></div>
+                    <div class="legend">
+                      <div><i style="background:#8b5cf6"></i>Vídeos<b>40 GB</b></div>
+                      <div><i style="background:#f04b73"></i>Músicas e áudio<b>32 GB</b></div>
+                      <div><i style="background:#f8941f"></i>Fotos e imagens<b>28 GB</b></div>
+                      <div><i style="background:#19b2bf"></i>Desenvolvimento<b>21 GB</b></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="du-bar demo-actionbar" id="demo-actionbar"><span>✓ “Downloads”</span><span style="color:var(--muted)">57 GB</span><span class="pill">🗑 Mover para a Lixeira</span></div>
+              </div>
+
+              <!-- Monitor -->
+              <div class="pane" data-pane="monitor">
+                <div class="mon" style="min-height:0">
+                  <div class="mon-cards">
+                    <div class="mon-card on"><div class="top"><span>CPU</span><span id="demo-cpu">23%</span></div><svg viewBox="0 0 120 30" preserveAspectRatio="none"><polyline class="draw" fill="none" stroke="#2f6fe4" stroke-width="1.6" points="0,22 10,20 20,24 30,16 40,18 50,10 60,14 70,12 80,18 90,8 100,13 110,11 120,15"/></svg><small>10 núcleos</small></div>
+                    <div class="mon-card"><div class="top"><span>Memória</span><span>71%</span></div><svg viewBox="0 0 120 30" preserveAspectRatio="none"><polyline class="draw" fill="none" stroke="#8b5cf6" stroke-width="1.6" points="0,10 20,10 40,9 60,9 80,8 100,9 120,8"/></svg><small>11,4 GB de 16 GB</small></div>
+                    <div class="mon-card"><div class="top"><span>Disco</span><span>48 MB/s</span></div><svg viewBox="0 0 120 30" preserveAspectRatio="none"><polyline class="draw" fill="none" stroke="#2fb168" stroke-width="1.6" points="0,28 15,27 30,20 45,26 60,12 75,25 90,27 105,18 120,24"/></svg><small>L 41 · G 7 MB/s</small></div>
+                  </div>
+                  <div class="mon-main">
+                    <div class="ttl"><h5>CPU</h5><b id="demo-cpu-big">23%</b></div>
+                    <div style="color:var(--muted);font-size:11.5px">10 núcleos — uso nos últimos 90 segundos</div>
+                    <div class="mon-big" style="margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px">
+                      <svg viewBox="0 0 600 180" preserveAspectRatio="none" style="height:180px">
+                        <defs><linearGradient id="gd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f6fe4" stop-opacity=".35"/><stop offset="1" stop-color="#2f6fe4" stop-opacity="0"/></linearGradient></defs>
+                        <path class="fade-in" d="M0,130 C40,120 60,140 100,110 S160,90 200,100 S260,60 300,80 S360,120 400,90 S460,40 500,70 S560,90 600,75 L600,180 L0,180Z" fill="url(#gd)"/>
+                        <path class="draw" d="M0,130 C40,120 60,140 100,110 S160,90 200,100 S260,60 300,80 S360,120 400,90 S460,40 500,70 S560,90 600,75" fill="none" stroke="#2f6fe4" stroke-width="2.5"/>
+                      </svg>
+                    </div>
+                    <div class="mon-tiles"><div><small>Usuário</small><b style="color:#2f6fe4">14%</b></div><div><small>Sistema</small><b style="color:#e5484d">9%</b></div><div><small>Processos</small><b>612</b></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mesa de trabalho -->
+              <div class="pane" data-pane="desk">
+                <div class="desk" style="padding:16px 22px">
+                  <h4>Boa tarde, Ana</h4>
+                  <div class="date">Quinta-feira, 26 de novembro · 16:20</div>
+                  <div class="sec">▦ Apps</div>
+                  <div class="apps">
+                    <div class="app"><i style="background:linear-gradient(135deg,#2f8ffa,#2f6fe4)"></i>Safari</div>
+                    <div class="app"><i style="background:linear-gradient(135deg,#34c759,#2fb168)"></i>Planilhas</div>
+                    <div class="app"><i style="background:linear-gradient(135deg,#ff9f0a,#f8941f)"></i>Fotos</div>
+                    <div class="app"><i style="background:linear-gradient(135deg,#1c1c1e,#3a3a3c)"></i>Terminal</div>
+                  </div>
+                  <div class="sec">⭐ Contratos ativos <span style="font-weight:400;color:var(--faint);font-size:11px">— seção criada por você</span></div>
+                  <div class="apps" id="demo-desk-section">
+                    <div class="app"><i style="background:#fde8e8;border:1px solid #f2a8a8"></i>Contrato A.pdf</div>
+                    <div class="app"><i style="background:#fde8e8;border:1px solid #f2a8a8"></i>Contrato B.pdf</div>
+                    <div class="app drop-target" id="demo-desk-new"><i style="background:#fde8e8;border:1px solid #f2a8a8"></i>Contrato.pdf</div>
+                  </div>
+                  <div class="sec">💽 Discos</div>
+                  <div class="cards"><div class="card" style="display:block"><b>Macintosh HD</b><div class="bar" style="margin:6px 0"><i style="width:62%"></i></div><small>188 GB livres de 494 GB</small></div></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="m-status"><span id="demo-status">10 itens · 1 item selecionado · 2,4 MB</span><span>☰ ▦ ▭</span></div>
+
+          <!-- Cursor e item arrastado -->
+          <svg class="demo-cursor" id="demo-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-6.5 1.5L16 20l-2.6 1.2-3.4-6.6L5 19z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <div class="demo-ghost" id="demo-ghost"><span class="di pdf"></span>Contrato.pdf</div>
+        </div>
+        <p class="demo-caption" id="demo-caption" aria-live="polite">Abas, árvore de pastas e lista em Detalhes — como no Windows.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section id="perguntas">
+    <div class="container">
+      <div class="section-head"><h2>Perguntas frequentes</h2></div>
+      <div class="faq">
+        <details><summary>Como instalo?</summary><p>Baixe o arquivo <b>Truefinder.dmg</b>, abra e arraste o Truefinder para a pasta Aplicativos. Na primeira abertura, o assistente de permissões explica o que liberar.</p></details>
+        <details><summary>O Truefinder substitui o Finder?</summary><p>Não. O macOS não permite trocar o Finder; o Truefinder é um app à parte que você usa no lugar dele. O Finder continua disponível para o sistema.</p></details>
+        <details><summary>É gratuito?</summary><p>Sim, é gratuito para baixar e usar.</p></details>
+        <details><summary>Como recebo as novas versões?</summary><p>O Truefinder procura atualizações sozinho e avisa quando há uma nova versão, com as novidades e o botão <b>Instalar e reiniciar</b>. Também dá para verificar no menu Truefinder → Verificar atualizações…</p></details>
+        <details><summary>Por que ele pede Acesso Total ao Disco?</summary><p>Para ver as pastas que o macOS protege (Mesa, Documentos, Downloads, Lixeira e discos externos) sem pedir uma por uma. Depois de ativar nos Ajustes do Sistema, é só reabrir o app.</p></details>
+        <details><summary>Quais Macs são compatíveis?</summary><p>Macs com macOS 15 (Sequoia) ou superior, com Apple Silicon ou Intel.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DOWNLOAD ========== -->
+  <section id="download">
+    <div class="container">
+      <div class="download-card">
+        <img src="assets/icon-256.png" alt="">
+        <div>
+          <h2>Baixe o Truefinder</h2>
+          <p>Versão <span data-version>1.0.1</span> · macOS 15 ou superior · Gratuito</p>
+        </div>
+        <a class="btn" href="https://raw.githubusercontent.com/lrebitte/Truefinder-releases/main/downloads/Truefinder.dmg" data-download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+          Baixar para Mac
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DESENVOLVEDOR ========== -->
+  <section class="alt">
+    <div class="container dev">
+      <img src="assets/developer.jpg" alt="Leonardo Rebitte">
+      <div>
+        <p>Desenvolvido por</p>
+        <h3>Leonardo Rebitte</h3>
+        <div class="links">
+          <a href="mailto:leonardo@rebitte.com">leonardo@rebitte.com</a>
+          <a href="https://www.linkedin.com/in/rebitte/" target="_blank" rel="noopener">linkedin.com/in/rebitte</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>© <span id="year">2026</span> Leonardo Rebitte · Truefinder</span>
+    <span>macOS é marca da Apple Inc. Windows é marca da Microsoft Corporation.</span>
+  </div>
+</footer>
+
+<script>
+  // Abas da galeria de telas
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      btn.setAttribute('aria-selected', 'true');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // Versão atual (gerada pelo script de publicação)
+  // Versão e link da última versão vêm do repositório público de downloads (atualiza sozinho a cada versão)
+  fetch('https://raw.githubusercontent.com/lrebitte/Truefinder-releases/main/latest.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(info => {
+      if (!info) return;
+      document.querySelectorAll('[data-version]').forEach(el => el.textContent = info.version);
+      if (info.latest) document.querySelectorAll('[data-download]').forEach(a => a.href = info.latest);
+    })
+    .catch(() => {});
+</script>
+<script src="demo.js" defer></script>
+</body>
+</html>

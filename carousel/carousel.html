@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Truefinder — carrossel LinkedIn</title>
+<link rel="stylesheet" href="../site/styles.css">
+<style>
+  /* Carrossel do LinkedIn: 1080 × 1350 (4:5), uma página por slide. Sempre no tema claro. */
+  :root { color-scheme: light;
+    --bg: #f6f8fc; --surface: #fff; --surface-2: #eef2f9; --text: #141824; --muted: #5b6478; --faint: #8a93a6;
+    --line: rgba(20,24,36,.10); --accent: #2f6fe4; --accent-2: #41a6f6;
+    --win-bg: #fff; --win-chrome: #f3f4f7; --win-tabstrip: #d9dce3; --win-side: #e4e1ef; --win-row-alt: #f6f7f9;
+    --shadow: 0 40px 90px -40px rgba(20,40,90,.45), 0 10px 30px -14px rgba(20,40,90,.25);
+  }
+  @page { size: 1080px 1350px; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #ccd3e0; }
+  body { font-family: var(--font); color: var(--text); }
+  .slide {
+    width: 1080px; height: 1350px; position: relative; overflow: hidden;
+    page-break-after: always; break-after: page;
+    background: var(--bg); padding: 90px 80px 140px; box-sizing: border-box;
+    display: flex; flex-direction: column;
+  }
+  .slide.dark { background: radial-gradient(1200px 800px at 80% -10%, #4b7df0 0%, transparent 60%), linear-gradient(160deg, #3b5dc9 0%, #29366f 70%, #1d2550 100%); color: #fff; }
+  .slide.dark .muted { color: rgba(255,255,255,.82); }
+  .slide::after { /* brilho suave */
+    content: ""; position: absolute; inset: auto -200px -300px auto; width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(252,199,69,.22), transparent); pointer-events: none;
+  }
+  .kicker { font-size: 26px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 22px; }
+  .dark .kicker { color: #9cc8ff; }
+  h1 { font-size: 92px; line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 30px; text-wrap: balance; }
+  h2 { font-size: 70px; line-height: 1.06; letter-spacing: -0.025em; margin: 0 0 26px; text-wrap: balance; }
+  .grad { background: linear-gradient(90deg, #8ec5ff, #ffd36b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .light .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; }
+  .muted { color: var(--muted); }
+  p.big { font-size: 36px; line-height: 1.4; margin: 0 0 24px; text-wrap: pretty; }
+  .footer {
+    position: absolute; left: 80px; right: 80px; bottom: 52px; display: flex; align-items: center; gap: 14px;
+    font-size: 24px; font-weight: 600; color: var(--muted);
+  }
+  .dark .footer { color: rgba(255,255,255,.85); }
+  .footer img { width: 44px; height: 44px; border-radius: 11px; image-rendering: pixelated; }
+  .footer .page { margin-left: auto; font-variant-numeric: tabular-nums; opacity: .8; }
+  .swipe { position: absolute; right: 80px; bottom: 120px; font-size: 30px; font-weight: 700; display: flex; gap: 12px; align-items: center; }
+  .shot { width: 600px; zoom: 1.53; margin-block: auto; }      /* telas ampliadas para ler no celular */
+  .shot.wide { width: 660px; zoom: 1.39; }
+  .slide.center { justify-content: center; }
+  .slide.center .footer { position: absolute; }
+  .shot .mock { box-shadow: var(--shadow); }
+  .pill { display: inline-flex; align-items: center; gap: 12px; padding: 14px 26px; border-radius: 999px; font-size: 30px; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 10px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 30px; box-shadow: 0 16px 40px -28px rgba(20,40,90,.5); }
+  .card .ic { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; color: #fff; margin-bottom: 18px; }
+  .card .ic svg { width: 34px; height: 34px; }
+  .card b { display: block; font-size: 32px; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .card span { font-size: 24px; color: var(--muted); line-height: 1.35; }
+  .q { font-size: 54px; line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; text-wrap: balance; margin: 0 0 40px; }
+  .q::before { content: "“"; display: block; font-size: 160px; line-height: .6; color: #ffd36b; margin-bottom: 10px; }
+  .search-list { display: grid; gap: 16px; margin-top: 8px; }
+  .search-list div { display: flex; gap: 22px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px 26px; }
+  .search-list code { font-family: var(--mono); font-size: 32px; font-weight: 600; color: var(--accent); min-width: 330px; }
+  .search-list span { font-size: 26px; color: var(--muted); }
+  .checks { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 22px; }
+  .checks li { display: flex; gap: 20px; align-items: center; font-size: 36px; font-weight: 600; }
+  .checks li i { flex: 0 0 56px; height: 56px; border-radius: 16px; background: rgba(47,177,104,.15); display: grid; place-items: center; color: #2fb168; font-style: normal; font-size: 32px; }
+  .dark .checks li i { background: rgba(255,255,255,.14); color: #8ff0b6; }
+  .cover-icon { width: 300px; height: 300px; border-radius: 68px; image-rendering: pixelated; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); margin-bottom: 60px; }
+  .dev { display: flex; gap: 28px; align-items: center; margin-top: auto; }
+  .dev img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 5px solid rgba(255,255,255,.9); }
+  .dev b { display: block; font-size: 40px; } .dev span { font-size: 28px; opacity: .85; }
+  .url { display: inline-flex; align-items: center; gap: 18px; background: #fff; color: #29366f; padding: 26px 40px; border-radius: 999px; font-size: 46px; font-weight: 800; box-shadow: 0 24px 50px -24px rgba(0,0,0,.6); }
+
+  /* pré-visualização na tela: slides empilhados */
+  @media screen { body { display: grid; gap: 40px; justify-content: center; padding: 40px 0; } }
+  @media print { body { background: none; } }
+</style>
+</head>
+<body>
+
+<!-- 1. CAPA -->
+<section class="slide center dark">
+  <img class="cover-icon" src="icon-1024.png" alt="">
+  <div class="kicker">Novidade · grátis para Mac</div>
+  <h1>Um Windows Explorer <span class="grad">para o seu Mac</span></h1>
+  <p class="big muted">Apresento o <b style="color:#fff">Truefinder</b>, o gerenciador de arquivos que eu sempre quis ter no macOS.</p>
+  <div class="swipe" style="position:static;margin-top:40px">Deslize <span style="font-size:40px">→</span></div>
+  <div class="footer"><img src="icon-1024.png" alt="">truefinder.app<span class="page">1 / 10</span></div>
+</section>
+
+<!-- 2. A HISTÓRIA -->
+<section class="slide center light">
+  <div class="kicker">Por que eu fiz isso</div>
+  <p class="q">Buscar algo no Mac usando o Finder nunca foi tão bom quanto no Windows Explorer.</p>
+  <p class="big muted">Isso sempre me incomodou bastante — até o ponto de eu desenvolver o meu próprio gerenciador de arquivos.</p>
+  <p class="big muted">E resolvi compartilhar, de graça, com quem sente a mesma coisa.</p>
+  <div class="footer"><img src="icon-1024.png" alt="">truefinder.app<span class="page">2 / 10</span></div>
+</section>
+
+<!-- 3. A SOLUÇÃO -->
+<section class="slide light">
+  <div class="kicker">O Truefinder</div>
+  <h2>Abas, árvore de pastas e tudo <span class="grad">no lugar de sempre</span></h2>
+  <div class="shot wide">
+    <div class="mock">
+      <div class="m-tabs"><div class="m-lights"><i></i><i></i><i></i></div><div class="m-tab on"><span class="fi"></span>Projetos<span class="x">✕</span></div><div class="m-tab"><span class="fi"></span>Downloads<span class="x">✕</span></div><div class="m-plus">+</div></div>
+      <div class="m-addr"><div class="m-nav">←&nbsp;→&nbsp;↑</div><div class="m-path">▭ <span class="sep">›</span> Macintosh HD <span class="sep">›</span> Usuários <span class="sep">›</span> voce <span class="sep">›</span> Projetos</div></div>
+      <div class="m-cmd"><span>⊕ Novo ▾</span><span class="sep"></span><span>✂︎</span><span>⧉</span><span>A͟I</span><span>🗑</span><span class="sep"></span><span>⇅ Classificar ▾</span><span>☰ Exibir ▾</span></div>
+      <div class="m-body" style="min-height:0">
+        <aside class="m-side">
+          <h6>Este Mac</h6>
+          <div class="it"><span class="si"></span>Mesa de trabalho</div>
+          <div class="it"><span class="chev">▾</span><span class="hd"></span>Macintosh HD</div>
+          <div class="it l2"><span class="chev">›</span><span class="fi"></span>Aplicativos</div>
+          <div class="it l2"><span class="chev">▾</span><span class="fi"></span>Usuários</div>
+          <div class="it l3 on"><span class="fi"></span>Projetos</div>
+          <div class="it"><span class="si" style="background:#8a93a6"></span>Lixeira</div>
+          <div class="it"><span class="si" style="background:#2f8ffa"></span>Uso do disco</div>
+          <div class="it"><span class="si" style="background:#19b2bf"></span>Monitor</div>
+        </aside>
+        <div class="m-main">
+          <table class="m-table">
+            <thead><tr><th>Nome</th><th>Modificado</th><th class="r">Tamanho</th></tr></thead>
+            <tbody>
+              <tr><td><span class="nm"><span class="fi"></span>Clientes</span></td><td class="dim">24/11, 18:02</td><td></td></tr>
+              <tr><td><span class="nm"><span class="fi"></span>Contratos 2026</span></td><td class="dim">20/11, 09:41</td><td></td></tr>
+              <tr><td><span class="nm"><span class="fi"></span>Design</span></td><td class="dim">18/11, 14:15</td><td></td></tr>
+              <tr class="sel"><td><span class="nm"><span class="di pdf"></span>Proposta comercial.pdf</span></td><td class="dim">26/11, 16:10</td><td class="r">2,4 MB</td></tr>
+              <tr><td><span class="nm"><span class="di"></span>Orçamento Q1.xlsx</span></td><td class="dim">25/11, 10:05</td><td class="r">184 KB</td></tr>
+              <tr><td><span class="nm"><span class="di img"></span>Logo final.png</span></td><td class="dim">22/11, 19:48</td><td class="r">1,1 MB</td></tr>
+              <tr><td><span class="nm"><span class="di vid"></span>Apresentação.mp4</span></td><td class="dim">21/11, 08:12</td><td class="r">312 MB</td></tr>
+              <tr><td><span class="nm"><span class="di code"></span>deploy.sh</span></td><td class="dim">19/11, 23:01</td><td class="r">2 KB</td></tr>
+              <tr><td><span class="nm"><span class="di zip"></span>Backup fotos.zip</span></td><td class="dim">10/11, 17:33</td><td class="r">4,7 GB</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="m-status"><span>9 itens · 1 selecionado · 2,4 MB</span><span>☰ ▦</span></div>
+    </div>
+  </div>
+  <div class="footer"><img src="icon-1024.png" alt="">truefinder.app<span class="page">3 / 10</span></div>
+</section>
+
+<!-- 4. BUSCA -->
+<section class="slide center light">
+  <div class="kicker">Busca</div>
+  <h2>A busca do Windows com a <span class="grad">esperteza do Google</span></h2>
+  <p class="big muted" style="font-size:30px">No nome e dentro dos arquivos, em todas as subpastas, com o mais relevante primeiro.</p>
+  <div class="search-list">
+    <div><code>contrato</code><span>nome ou conteúdo</span></div>
+    <div><code>"Karol"</code><span>exatamente assim</span></div>
+    <div><code>.pfx</code><span>por extensão</span></div>
+    <div><code>a OR b</code><span>um ou outro</span></div>
+    <div><code>-rascunho</code><span>excluir palavra</span></div>
+    <div><code>tipo:pdf data:mês</code><span>filtros prontos</span></div>
+  </div>
+  <div class="footer"><img src="icon-1024.png" alt="">truefinder.app<span class="page">4 / 10</span></div>
+</section>
+
+<!-- 5. MESA DE TRABALHO -->
+<section class="slide light">
+  <div class="kicker">Mesa de trabalho</div>
+  <h2>Sua página inicial, <span class="grad">do seu jeito</span></h2>
+  <p class="big muted" style="font-size:30px">Apps, pastas, favoritos e seções suas — organize tudo arrastando.</p>
+  <div class="shot">
+    <div class="mock">
+      <div class="m-tabs"><div class="m-lights"><i></i><i></i><i></i></div><div class="m-tab on"><span class="si"></span>Mesa de trabalho<span class="x">✕</span></div></div>
+      <div class="m-main desk" style="padding:18px 22px">
+        <h4>Boa tarde, Ana</h4>
+        <div class="date">Quinta-feira, 26 de novembro · 16:20</div>
+        <div class="sec">▦ Apps</div>
+        <div class="apps">
+          <div class="app"><i style="background:linear-gradient(135deg,#2f8ffa,#2f6fe4)"></i>Safari</div>
+          <div class="app"><i style="background:linear-gradient(135deg,#34c759,#2fb168)"></i>Planilhas</div>
+          <div class="app"><i style="background:linear-gradient(135deg,#ff9f0a,#f8941f)"></i>Fotos</div>
+          <div class="app"><i style="background:linear-gradient(135deg,#5e5ce6,#8b5cf6)"></i>Editor</div>
+          <div class="app"><i style="background:linear-gradient(135deg,#1c1c1e,#3a3a3c)"></i>Terminal</div>
+        </div>
+        <div class="sec">📌 Acesso rápido</div>
+        <div class="cards">
+          <div class="card"><div class="big"><span class="fi"></span></div><div><b>Projetos</b><small>~/Projetos</small></div></div>
+          <div class="card"><div class="big"><span class="fi"></span></div><div><b>Clientes</b><small>~/Projetos/Clientes</small></div></div>
+        </div>
+        <div class="sec">⭐ Contratos ativos <span style="font-weight:400;color:var(--faint);font-size:11px">— seção criada por você</span></div>
+        <div class="apps">
+          <div class="app"><i style="background:#fde8e8;border:1px solid #f2a8a8"></i>Contrato A.pdf</div>
+          <div class="app"><i style="background:#fde8e8;border:1px solid #f2a8a8"></i>Contrato B.pdf</div>
+          <div class="app"><i style="background:var(--folder)"></i>Assinados</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><img src="icon-1024.png" alt="">truefinder.app<span class="page">5 / 10</span></div>
+</section>
+
+<!-- 6. USO DO DISCO -->
+<section class="slide light">
+  <div class="kicker">Uso do disco</div>
+  <h2>Descubra <span class="grad">quem ocupa espaço</span></h2>
+  <p class="big muted" style="font-size:30px">Pastas, maiores arquivos e tipos. Selecione e libere espaço com Delete.</p>
+  <div class="shot">
+    <div class="mock">
+      <div class="du" style="min-height:0;grid-template-columns:1.3fr 1fr">
+        <div class="du-list">
+          <div class="du-head"><span>↑ voce</span><span>212 GB</span></div>
+          <div class="du-row"><span class="fi"></span><div class="nm"><b>Biblioteca</b><div class="bar"><i style="width:41%;background:var(--danger)"></i></div></div><span class="pct">41%</span><span class="sz">87 GB</span></div>
+          <div class="du-row sel"><span class="fi"></span><div class="nm"><b>Downloads</b><div class="bar"><i style="width:27%;background:#f8941f"></i></div></div><span class="pct">27%</span><span class="sz">57 GB</span></div>
+          <div class="du-row"><span class="fi"></span><div class="nm"><b>Filmes</b><div class="bar"><i style="width:12%"></i></div></div><span class="pct">12%</span><span class="sz">25 GB</span></div>
+          <div class="du-row"><span class="fi"></span><div class="nm"><b>Projetos</b><div class="bar"><i style="width:8%"></i></div></div><span class="pct">8%</span><span class="sz">17 GB</span></div>
+          <div class="du-row"><span class="fi"></span><div class="nm"><b>node_modules</b><div class="bar"><i style="width:3%"></i></div></div><span class="pct">3%</span><span class="sz">6 GB</span></div>
+        </div>
+        <div class="du-side">
+          <b>Por tipo</b>
+          <div class="donut" style="width:130px;height:130px"><span style="width:82px;height:82px">212 GB</span></div>
+          <div class="legend">
+            <div><i style="background:#8b5cf6"></i>Vídeos<b>40 GB</b></div>
+            <div><i style="background:#f04b73"></i>Áudio<b>32 GB</b></div>
+            <div><i style="background:#f8941f"></i>Fotos<b>28 GB</b></div>
+            <div><i style="background:#19b2bf"></i>Dev<b>21 GB</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="du-bar"><span>✓ “Downloads”</span><span style="color:var(--muted)">57 GB</span><span class="pill" style="font-size:12px;padding:4px 10px">🗑 Mover para a Lixeira</span></div>
+    </div>
+  </div>
+  <div class="footer"><img src="icon-1024.png" alt="">truefinder.app<span class="page">6 / 10</span></div>
+</section>
+
+<!-- 7. MONITOR -->
+<section class="slide light">
+  <div class="kicker">Monitor</div>
+  <h2>CPU, memória, disco e rede <span class="grad">ao vivo</span></h2>
+  <p class="big muted" style="font-size:30px">E os processos que mais consomem, com opção de encerrar.</p>
+  <div class="shot">
+    <div class="mock">
+      <div class="mon" style="min-height:0;grid-template-columns:200px 1fr">
+        <div class="mon-cards">
+          <div class="mon-card on"><div class="top"><span>CPU</span><span>23%</span></div><svg viewBox="0 0 120 30" preserveAspectRatio="none"><polyline fill="none" stroke="#2f6fe4" stroke-width="1.6" points="0,22 10,20 20,24 30,16 40,18 50,10 60,14 70,12 80,18 90,8 100,13 110,11 120,15"/></svg><small>10 núcleos</small></div>
+          <div class="mon-card"><div class="top"><span>Memória</span><span>71%</span></div><svg viewBox="0 0 120 30" preserveAspectRatio="none"><polyline fill="none" stroke="#8b5cf6" stroke-width="1.6" points="0,10 20,10 40,9 60,9 80,8 100,9 120,8"/></svg><small>11,4 de 16 GB</small></div>
+          <div class="mon-card"><div class="top"><span>Disco</span><span>48 MB/s</span></div><svg viewBox="0 0 120 30" preserveAspectRatio="none"><polyline fill="none" stroke="#2fb168" stroke-width="1.6" points="0,28 15,27 30,20 45,26 60,12 75,25 90,27 105,18 120,24"/></svg><small>L 41 · G 7 MB/s</small></div>
+          <div class="mon-card"><div class="top"><span>Rede</span><span>2,1 MB/s</span></div><svg viewBox="0 0 120 30" preserveAspectRatio="none"><polyline fill="none" stroke="#f8941f" stroke-width="1.6" points="0,25 15,24 30,26 45,20 60,22 75,14 90,19 105,21 120,17"/></svg><small>↓ 1,9 · ↑ 0,2 MB/s</small></div>
+        </div>
+        <div class="mon-main">
+          <div class="ttl"><h5>CPU</h5><b>23%</b></div>
+          <div class="mon-big" style="margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px">
+            <svg viewBox="0 0 600 180" preserveAspectRatio="none" style="height:170px">
+              <defs><linearGradient id="g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f6fe4" stop-opacity=".35"/><stop offset="1" stop-color="#2f6fe4" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0,130 C40,120 60,140 100,110 S160,90 200,100 S260,60 300,80 S360,120 400,90 S460,40 500,70 S560,90 600,75 L600,180 L0,180Z" fill="url(#g2)"/>
+              <path d="M0,130 C40,120 60,140 100,110 S160,90 200,100 S260,60 300,80 S360,120 400,90 S460,40 500,70 S560,90 600,75" fill="none" stroke="#2f6fe4" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="mon-tiles"><div><small>Usuário</small><b style="color:#2f6fe4">14%</b></div><div><small>Sistema</small><b style="color:#e5484d">9%</b></div><div><small>Processos</small><b>612</b></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><img src="icon-1024.png" alt="">truefinder.app<span class="page">7 / 10</span></div>
+</section>
+
+<!-- 8. MAIS RECURSOS -->
+<section class="slide center light">
+  <div class="kicker">E tem mais</div>
+  <h2>Feito para quem <span class="grad">veio do Windows</span></h2>
+  <div class="grid">
+    <div class="card"><div class="ic" style="background:#f8941f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 14l3 3-3 3"/></svg></div><b>Renomear em lote</b><span>F2, numeração, localizar e substituir</span></div>
+    <div class="card"><div class="ic" style="background:#2fb168"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></div><b>Cópia com progresso</b><span>Velocidade, tempo restante e ⌘Z</span></div>
+    <div class="card"><div class="ic" style="background:#8b5cf6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></div><b>Fotos e vídeos</b><span>Miniaturas e visualizador próprio</span></div>
+    <div class="card"><div class="ic" style="background:#9e7a52"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg></div><b>Detalhes do disco</b><span>Modelo, saúde, partições e swap</span></div>
+    <div class="card"><div class="ic" style="background:#1c1c1e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></div><b>Abrir no Terminal</b><span>Já com o nome do arquivo digitado</span></div>
+    <div class="card"><div class="ic" style="background:#3b5dc9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16l-1.5 12a2 2 0 01-2 1.7H7.5a2 2 0 01-2-1.7z"/><path d="M9 7V4h6v3"/></svg></div><b>ZIP, Lixeira e rede</b><span>Compactar, esvaziar e conectar SMB</span></div>
+  </div>
+  <div class="footer"><img src="icon-1024.png" alt="">truefinder.app<span class="page">8 / 10</span></div>
+</section>
+
+<!-- 9. CONFIANÇA -->
+<section class="slide center dark">
+  <div class="kicker">Sem pegadinhas</div>
+  <h2>Grátis, seguro e <span class="grad">sempre atualizado</span></h2>
+  <ul class="checks" style="margin-top:30px">
+    <li><i>✓</i>100% gratuito</li>
+    <li><i>✓</i>Assinado e verificado pela Apple</li>
+    <li><i>✓</i>Seus arquivos não saem do seu Mac</li>
+    <li><i>✓</i>Atualiza sozinho</li>
+    <li><i>✓</i>macOS 15+ · Apple Silicon e Intel</li>
+  </ul>
+  <div class="footer"><img src="icon-1024.png" alt="">truefinder.app<span class="page">9 / 10</span></div>
+</section>
+
+<!-- 10. CHAMADA -->
+<section class="slide dark">
+  <img class="cover-icon" src="icon-1024.png" alt="" style="width:220px;height:220px;border-radius:50px;margin-bottom:46px">
+  <h2>Experimente e <span class="grad">me conte o que achou</span></h2>
+  <p class="big muted">Baixe grátis em</p>
+  <div><span class="url">truefinder.app</span></div>
+  <div class="dev">
+    <img src="developer.jpg" alt="Leonardo Rebitte">
+    <div><b>Leonardo Rebitte</b><span>Desenvolvedor do Truefinder</span></div>
+  </div>
+  <div class="footer"><img src="icon-1024.png" alt="">truefinder.app<span class="page">10 / 10</span></div>
+</section>
+
+<script>
+  // ?slide=N mostra só um slide (para exportar cada imagem)
+  const n = new URLSearchParams(location.search).get('slide');
+  if (n) {
+    document.querySelectorAll('.slide').forEach((s, i) => { if (i + 1 !== +n) s.remove(); });
+    document.body.style.cssText = 'display:block;padding:0;margin:0;background:none';
+  }
+</script>
+</body>
+</html>
