@@ -6,6 +6,12 @@ Free, signed and notarized by Apple, updates itself. In 13 languages.</p>
 
 <p align="center"><a href="https://truefinder.app"><b>Download at truefinder.app</b></a></p>
 
+<p align="center"><img src="docs/demo.gif" width="760" alt="Truefinder em ação: lista em Detalhes, busca, Uso do disco, Monitor e Mesa de trabalho"></p>
+
+> Eu criei um gerenciador de arquivos para o Mac que realmente funciona, você vai perceber a diferença. Agora você vai buscar o que você quiser e os arquivos serão exibidos como deveria. Estou tornando este projeto público para quem quiser contribuir.
+>
+> *I built a file manager for the Mac that really works, and you will notice the difference. Now you can search for anything you want and your files show up the way they should. I'm making this project public for anyone who wants to contribute.*
+
 ---
 
 Truefinder is a file manager for macOS 15+ for people who miss the Windows Explorer, or just want more control on the Mac. It does not replace the Finder; it sits next to it.
