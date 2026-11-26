@@ -42,6 +42,10 @@ Dependencies come from Swift Package Manager ([Sparkle](https://sparkle-project.
 
 Bug reports, ideas and translation fixes are welcome in [Issues](../../issues). The translations other than Portuguese were machine-assisted, so corrections from native speakers are especially appreciated: they live in [`Truefinder/Localizable.xcstrings`](Truefinder/Localizable.xcstrings).
 
+## Support
+
+Truefinder is free and has no ads. If it helps you, you can support its development through [GitHub Sponsors](https://github.com/sponsors/lrebitte) ♥
+
 ## License
 
 The source code is licensed under the [GNU General Public License v3.0](LICENSE): you may use, study, change and share it, and any distributed version that includes it must also be open source under the same license.
