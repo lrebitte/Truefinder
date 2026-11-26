@@ -4,7 +4,7 @@
 <p align="center"><b>A Windows Explorer for your Mac.</b><br>
 Free, signed and notarized by Apple, updates itself. In 13 languages.</p>
 
-<p align="center"><a href="https://truefinder.app"><b>Download at truefinder.app</b></a></p>
+<p align="center"><a href="https://truefinder.app"><b>Download at truefinder.app</b></a> · <a href="https://github.com/sponsors/lrebitte">♥ Sponsor</a></p>
 
 <p align="center"><img src="docs/demo.gif" width="760" alt="Truefinder em ação: lista em Detalhes, busca, Uso do disco, Monitor e Mesa de trabalho"></p>
 
@@ -50,7 +50,21 @@ Bug reports, ideas and translation fixes are welcome in [Issues](../../issues). 
 
 ## Support
 
-Truefinder is free and has no ads. If it helps you, you can support its development through [GitHub Sponsors](https://github.com/sponsors/lrebitte) ♥
+<p align="center">
+  <a href="https://github.com/sponsors/lrebitte"><img src="https://img.shields.io/badge/Sponsor%20Truefinder-%E2%9D%A4-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor Truefinder on GitHub" height="44"></a>
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center">☕<br><b>Buy me a coffee</b><br><sub>a one-time thank-you</sub></td>
+    <td align="center">🛠️<br><b>Keep it growing</b><br><sub>new features and fixes</sub></td>
+    <td align="center">🌍<br><b>More languages</b><br><sub>reviews by native speakers</sub></td>
+  </tr>
+</table>
+
+<p align="center">Truefinder is <b>free, open source and has no ads</b>.<br>
+If it saves you time, a sponsorship of any size keeps it alive. ♥<br>
+<sub>Can't sponsor? A ⭐ on this repository helps a lot too.</sub></p>
 
 ## License
 
