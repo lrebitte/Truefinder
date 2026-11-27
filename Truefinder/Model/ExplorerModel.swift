@@ -205,7 +205,7 @@ final class ExplorerModel: ObservableObject, Identifiable {
     /// Itens da pasta ou resultados da pesquisa.
     var visibleItems: [FileItem] { isSearchActive ? searchResults : items }
 
-    /// Itens ordenados, com pastas primeiro (como no Windows).
+    /// Itens ordenados: pastas primeiro (como no Windows); por data, arquivos primeiro.
     var displayItems: [FileItem] {
         if let cache = displayCache, cache.version == displayVersion { return cache.items }
         let result = computeDisplayItems()
@@ -224,6 +224,8 @@ final class ExplorerModel: ObservableObject, Identifiable {
         let sorted = list.sorted(using: sortOrder + [SortField.name.comparator(.forward)])
         // Fora da pesquisa, pastas primeiro (como no Windows). Na pesquisa, vale a relevância.
         if isSearchActive { return sorted }
+        // Por data, os arquivos vêm antes: quem ordena por data quer ver o que mudou por último.
+        if sortField == .modified { return sorted.filter { !$0.isDirectory } + sorted.filter(\.isDirectory) }
         return sorted.filter(\.isDirectory) + sorted.filter { !$0.isDirectory }
     }
 
